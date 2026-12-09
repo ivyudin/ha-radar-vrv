@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Radar VRV",
+        "description": "Region keys match radar-vrv.ru slugs: `omskaya_oblast`, `voronezhskaya_oblast`, `krasnodarskiy_kray`. Separate several regions with commas.",
+        "data": {
+          "regions": "Regions",
+          "scan_interval": "Polling interval, seconds"
+        }
+      }
+    },
+    "error": {
+      "unknown_region": "Unknown region key: {region}",
+      "cannot_connect": "Cannot reach radar-vrv.ru",
+      "no_regions": "Provide at least one region"
+    },
+    "abort": {
+      "already_configured": "Radar VRV is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radar VRV",
+        "description": "Regions and polling interval. Changes reload the integration.",
+        "data": {
+          "regions": "Regions",
+          "scan_interval": "Polling interval, seconds"
+        }
+      }
+    },
+    "error": {
+      "unknown_region": "Unknown region key: {region}",
+      "cannot_connect": "Cannot reach radar-vrv.ru",
+      "no_regions": "Provide at least one region"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "threat": {
+        "name": "Threat"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "Last event"
+      },
+      "active_threats": {
+        "name": "Active threats"
+      },
+      "updated": {
+        "name": "Updated"
+      }
+    }
+  }
+}

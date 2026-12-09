@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Радар ВРВ",
+        "description": "Ключи регионов — так, как они записаны в radar-vrv.ru: `omskaya_oblast`, `voronezhskaya_oblast`, `krasnodarskiy_kray`. Несколько регионов — через запятую.",
+        "data": {
+          "regions": "Регионы",
+          "scan_interval": "Интервал опроса, секунд"
+        }
+      }
+    },
+    "error": {
+      "unknown_region": "Неизвестный ключ региона: {region}",
+      "cannot_connect": "Не удалось подключиться к radar-vrv.ru",
+      "no_regions": "Укажите хотя бы один регион"
+    },
+    "abort": {
+      "already_configured": "Радар ВРВ уже настроен"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Радар ВРВ",
+        "description": "Список регионов и период опроса. Изменения перезагружают интеграцию.",
+        "data": {
+          "regions": "Регионы",
+          "scan_interval": "Интервал опроса, секунд"
+        }
+      }
+    },
+    "error": {
+      "unknown_region": "Неизвестный ключ региона: {region}",
+      "cannot_connect": "Не удалось подключиться к radar-vrv.ru",
+      "no_regions": "Укажите хотя бы один регион"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "threat": {
+        "name": "Угроза"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "Последнее событие"
+      },
+      "active_threats": {
+        "name": "Активных угроз"
+      },
+      "updated": {
+        "name": "Обновлено"
+      }
+    }
+  }
+}
