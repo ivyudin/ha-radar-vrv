@@ -49,19 +49,26 @@ adygeya_respublika
 
 ## Сущности
 
-На каждый регион создаётся отдельное устройство с именем региона:
+На каждый регион создаётся отдельное устройство с именем региона (пример для
+`omskaya_oblast`):
 
-- `binary_sensor.<регион>_угроза` — включён, пока регион есть в `/api/threats`.
+- `binary_sensor.omskaia_oblast_threat` — включён, пока регион есть в `/api/threats`.
   Атрибуты: `level`, `threat_type` (`uav`/`missile`), `since`, `latitude`,
   `longitude`, `color`, а также `last_event`, `last_event_time`, `feed_available`.
-- `sensor.<регион>_последнее_событие` — текст самого свежего события из ленты.
+- `sensor.omskaia_oblast_last_event` — текст самого свежего события из ленты.
   Атрибуты: `text`, `event_time`, `source`.
 
 Общее устройство «Радар ВРВ»:
 
-- `sensor.radar_vrv_активных_угроз` — сколько регионов сейчас в статусе угрозы;
+- `sensor.radar_vrv_active_threats` — сколько регионов сейчас в статусе угрозы;
   атрибуты `updated`, `regions`, `by_type`, `by_level`, `pvo_events`.
-- `sensor.radar_vrv_обновлено` — время последнего обновления данных на сайте.
+- `sensor.radar_vrv_updated` — время последнего обновления данных на сайте
+  (timestamp в UTC; `+00:00` — норма, HA хранит timestamp-сенсоры в UTC).
+
+Идентификаторы строятся из английских ключей перевода и транслита региона:
+`omskaya_oblast` → `omskaia_oblast`. Точные ID смотрите в
+«Инструменты разработчика → Состояния» или через шаблон
+`{{ integration_entities('radar_vrv') | list }}`.
 
 Интервал опроса меняется в «Настроить» у записи интеграции (по умолчанию 60 с,
 минимум 30 с). Изменение перезагружает интеграцию.
@@ -73,14 +80,14 @@ automation:
   - alias: "Угроза БПЛА в Омской области"
     triggers:
       - trigger: state
-        entity_id: binary_sensor.omskaya_oblast_ugroza
+        entity_id: binary_sensor.omskaia_oblast_threat
         to: "on"
     actions:
       - action: notify.notify
         data:
           message: >-
-            Угроза ({{ state_attr('binary_sensor.omskaya_oblast_ugroza', 'threat_type') }})
-            с {{ state_attr('binary_sensor.omskaya_oblast_ugroza', 'since') }}
+            Угроза ({{ state_attr('binary_sensor.omskaia_oblast_threat', 'threat_type') }})
+            с {{ state_attr('binary_sensor.omskaia_oblast_threat', 'since') }}
 ```
 
 ID сущностей зависят от названия устройства и локали; проверьте их в
