@@ -1,5 +1,7 @@
 # Радар ВРВ для Home Assistant
 
+Репозиторий: https://github.com/ivyudin/ha-radar-vrv
+
 Кастомная интеграция, которая показывает воздушные угрозы и ленту событий с
 [radar-vrv.ru](https://radar-vrv.ru/) в Home Assistant.
 
@@ -14,6 +16,14 @@
 Оба эндпоинта только читаются. Админские ручки (`/api/admin/*`) не используются.
 
 ## Установка
+
+### Через HACS
+
+1. HACS → ⋮ → *Custom repositories*.
+2. Вставьте `https://github.com/ivyudin/ha-radar-vrv`, тип — **Integration**, нажмите *Add*.
+3. Найдите «Radar VRV» в HACS и установите, затем перезапустите Home Assistant.
+
+### Вручную
 
 1. Скопируйте папку `custom_components/radar_vrv` целиком в `/config/custom_components/`
    на Home Assistant OS (через Samba, Studio Code Server, File editor или scp).
